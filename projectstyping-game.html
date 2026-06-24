@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>টাইপিং স্পিড</title>
+    <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ টাইপিং স্পিড</h1>
+        <p style="color:#64748b;">নিচের শব্দটি টাইপ করো</p>
+        
+        <div class="game-area">
+            <div id="wordDisplay">লেখো</div>
+            <br />
+            <input type="text" id="inputField" placeholder="এখানে টাইপ শুরু করো..." autofocus />
+            
+            <div class="stats" style="margin-top:15px;">
+                <span>✅ স্কোর: <strong id="typingScore">০</strong></span>
+                <span>📝 টাইপ করা: <strong id="typedCount">০</strong></span>
+            </div>
+            
+            <button class="secondary" id="resetTypingBtn">🔄 নতুন খেলা</button>
+        </div>
+        
+        <a href="../index.html" class="back-link">← হোমপেজে ফিরে যান</a>
+    </div>
+    
+    <script>
+        const words = ['জাভাস্ক্রিপ্ট', 'প্রোগ্রামিং', 'ওয়েব', 'গেম', 'ফান', 'কোডিং', 'ব্রেইন', 'চ্যালেঞ্জ', 'টাইপ', 'স্পিড'];
+        let currentWord = '';
+        let score = 0;
+        let typed = 0;
+        const wordDisplay = document.getElementById('wordDisplay');
+        const inputField = document.getElementById('inputField');
+        const scoreSpan = document.getElementById('typingScore');
+        const typedSpan = document.getElementById('typedCount');
+        const resetBtn = document.getElementById('resetTypingBtn');
+
+        function newWord() {
+            currentWord = words[Math.floor(Math.random() * words.length)];
+            wordDisplay.textContent = currentWord;
+            inputField.value = '';
+            inputField.className = '';
+            inputField.focus();
+        }
+
+        inputField.addEventListener('input', () => {
+            const typedText = inputField.value.trim();
+            if (typedText === currentWord) {
+                score++;
+                typed++;
+                scoreSpan.textContent = score;
+                typedSpan.textContent = typed;
+                inputField.className = 'correct';
+                setTimeout(() => {
+                    newWord();
+                }, 300);
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            score = 0;
+            typed = 0;
+            scoreSpan.textContent = score;
+            typedSpan.textContent = typed;
+            newWord();
+        });
+
+        newWord();
+    </script>
+</body>
+</html>

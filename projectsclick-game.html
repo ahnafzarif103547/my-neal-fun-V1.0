@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ক্লিক চ্যালেঞ্জ</title>
+    <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>🖱️ ক্লিক চ্যালেঞ্জ</h1>
+        <p style="color:#64748b;">যত দ্রুত পারো ক্লিক করো!</p>
+        
+        <div class="game-area">
+            <div class="stats">
+                <span>🎯 স্কোর: <strong id="clickScore">০</strong></span>
+                <span>⚡ ক্লিক: <strong id="clickCount">০</strong></span>
+            </div>
+            <button class="click-btn" id="clickBtn">👆 ক্লিক কর</button>
+            <br /><br />
+            <button class="secondary" id="resetClickBtn">🔄 রিসেট</button>
+        </div>
+        
+        <a href="../index.html" class="back-link">← হোমপেজে ফিরে যান</a>
+    </div>
+    
+    <script>
+        let score = 0;
+        let clicks = 0;
+        const scoreSpan = document.getElementById('clickScore');
+        const clickSpan = document.getElementById('clickCount');
+        const clickBtn = document.getElementById('clickBtn');
+        const resetBtn = document.getElementById('resetClickBtn');
+
+        clickBtn.addEventListener('click', () => {
+            score++;
+            clicks++;
+            scoreSpan.textContent = score;
+            clickSpan.textContent = clicks;
+            
+            clickBtn.style.transform = 'scale(0.92)';
+            setTimeout(() => clickBtn.style.transform = 'scale(1)', 80);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            score = 0;
+            clicks = 0;
+            scoreSpan.textContent = score;
+            clickSpan.textContent = clicks;
+        });
+    </script>
+</body>
+</html>

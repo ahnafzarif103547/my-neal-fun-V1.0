@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আমার মজার সাইট</title>
+    <style>
+        /* ===== সমস্ত স্টাইল ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f0e8;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: #ffffff;
+            padding: 45px 35px;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        #waterCount {
+            background: #e8e0d5;
+            padding: 2px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 25px;
+            border-bottom: 2px dashed #e8e0d5;
+            padding-bottom: 15px;
+        }
+
+        .bio {
+            background: #f8f4ef;
+            padding: 18px 22px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .project-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .project-list li {
+            background: #f8f4ef;
+            border-radius: 18px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .project-list li:hover {
+            background: #f0ebe4;
+            transform: translateX(5px);
+            border-color: #d6cec4;
+        }
+
+        .project-list a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: #0f172a;
+        }
+
+        .emoji {
+            font-size: 1.8rem;
+            width: 45px;
+            text-align: center;
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-info strong {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .project-info small {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .footer {
+            border-top: 1px solid #e8e0d5;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+            margin: 0 4px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== গেম পেজের স্টাইল ===== */
+        .game-page {
+            display: none;
+        }
+
+        .game-page.active {
+            display: block;
+        }
+
+        .home-page.hidden {
+            display: none;
+        }
+
+        .game-area {
+            margin: 25px 0;
+            padding: 25px 20px;
+            background: #f8f4ef;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button.secondary {
+            background: #e8e0d5;
+            color: #1e293b;
+            box-shadow: none;
+        }
+
+        button.secondary:hover {
+            background: #d6cec4;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ক্লিক গেম */
+        .click-btn {
+            font-size: 2.5rem;
+            padding: 25px 50px;
+            background: #f59e0b;
+            border-radius: 60px;
+            box-shadow: 0 4px 0 #b45309;
+            transition: all 0.08s ease;
+            font-weight: 700;
+        }
+        .click-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #b45309;
+        }
+        #clickScore {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin: 10px 0;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .stats span {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        /* টাইপিং গেম */
+        #wordDisplay {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            min-width: 150px;
+        }
+        #inputField {
+            padding: 14px 20px;
+            font-size: 1.2rem;
+            width: 80%;
+            max-width: 350px;
+            border: 3px solid #e8e0d5;
+            border-radius: 16px;
+            outline: none;
+            transition: 0.2s;
+            text-align: center;
+        }
+        #inputField:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        #inputField.correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        /* মেমরি গেম */
+        #numberBox {
+            font-size: 5rem;
+            font-weight: 800;
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px auto;
+            max-width: 250px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        #numberBox.hidden {
+            filter: blur(25px);
+            color: #94a3b8;
+            user-select: none;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-group button {
+            min-width: 120px;
+        }
+
+        @media (max-width: 500px) {
+            .container { padding: 28px 18px; border-radius: 24px; }
+            h1 { font-size: 1.5rem; }
+            .project-list a { padding: 14px 16px; }
+            .emoji { font-size: 1.5rem; width: 38px; }
+            .game-area { padding: 18px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <!-- ===== হোমপেজ ===== -->
+    <div class="home-page" id="homePage">
+        <h1>💧 আজকে <span id="waterCount">০</span> বার ওয়াটার দিয়েছি</h1>
+        <p class="subtitle">✨ গেমস এবং স্টাফ - আমার তৈরি</p>
+        
+        <div class="bio">
+            <p>হ্যালো! আমি <strong>আপনার নাম</strong>। ওয়েবের জন্য মজার মজার জিনিস তৈরি করি।</p>
+            <p style="font-size:0.9rem; color:#64748b; margin-top:5px;">🎯 প্রতিটি ক্লিকে ওয়াটার কাউন্ট বাড়ে!</p>
+        </div>
+
+        <ul class="project-list">
+            <li>
+                <a href="#" data-game="click">
+                    <span class="emoji">🖱️</span>
+                    <div class="project-info">
+                        <strong>ক্লিক চ্যালেঞ্জ</strong>
+                        <small>যত দ্রুত পারো ক্লিক করো</small>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-game="typing">
+                    <span class="emoji">⌨️</span>
+                    <div class="project-info">
+                        <strong>টাইপিং স্পিড</strong>
+                        <small>শব্দ টাইপ করে পয়েন্ট অর্জন করো</small>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="#" data-game="memory">
+                    <span class="emoji">🧠</span>
+                    <div class="project-info">
+                        <strong>মেমরি গেম</strong>
+                        <small>সংখ্যা মনে রাখার চেষ্টা করো</small>
+                    </div>
+                </a>
+            </li>
+        </ul>
+
+        <div class="footer">
+            <a href="mailto:your@email.com">📧 যোগাযোগ</a>
+            <span style="color:#cbd5e1; margin:0 6px;">|</span>
+            <a href="#">🔒 প্রাইভেসি পলিসি</a>
+        </div>
+    </div>
+
+    <!-- ===== ক্লিক গেম ===== -->
+    <div class="game-page" id="clickGame">
+        <h1>🖱️ ক্লিক চ্যালেঞ্জ</h1>
+        <p style="color:#64748b;">যত দ্রুত পারো ক্লিক করো!</p>
+        <div class="game-area">
+            <div class="stats">
+                <span>🎯 স্কোর: <strong id="clickScore">০</strong></span>
+                <span>⚡ ক্লিক: <strong id="clickCount">০</strong></span>
+            </div>
+            <button class="click-btn" id="clickBtn">👆 ক্লিক কর</button>
+            <br /><br />
+            <button class="secondary" id="resetClickBtn">🔄 রিসেট</button>
+        </div>
+        <a class="back-link" data-back="home">← হোমপেজে ফিরে যান</a>
+    </div>
+
+    <!-- ===== টাইপিং গেম ===== -->
+    <div class="game-page" id="typingGame">
+        <h1>⌨️ টাইপিং স্পিড</h1>
+        <p style="color:#64748b;">নিচের শব্দটি টাইপ করো</p>
+        <div class="game-area">
+            <div id="wordDisplay">লেখো</div><br />
+            <input type="text" id="inputField" placeholder="এখানে টাইপ শুরু করো..." autofocus />
+            <div class="stats" style="margin-top:15px;">
+                <span>✅ স্কোর: <strong id="typingScore">০</strong></span>
+                <span>📝 টাইপ করা: <strong id="typedCount">০</strong></span>
+            </div>
+            <button class="secondary" id="resetTypingBtn">🔄 নতুন খেলা</button>
+        </div>
+        <a class="back-link" data-back="home">← হোমপেজে ফিরে যান</a>
+    </div>
+
+    <!-- ===== মেমরি গেম ===== -->
+    <div class="game-page" id="memoryGame">
+        <h1>🧠 মেমরি গেম</h1>
+        <p style="color:#64748b;">সংখ্যাটি দেখো, মনে রাখো, এবং বলো!</p>
+        <div class="game-area">
+            <div id="numberBox">??</div>
+            <div class="stats">
+                <span>⭐ স্কোর: <strong id="memoryScore">০</strong></span>
+                <span>🎯 সঠিক: <strong id="correctCount">০</strong></span>
+                <span>❌ ভুল: <strong id="wrongCount">০</strong></span>
+            </div>
+            <div class="btn-group">
+                <button id="showBtn">👁️ দেখাও</button>
+                <button id="checkBtn">✅ মনে আছে?</button>
+                <button class="secondary" id="resetMemBtn">🔄 রিসেট</button>
+            </div>
+        </div>
+        <a class="back-link" data-back="home">← হোমপেজে ফিরে যান</a>
+    </div>
+</div>
+
+<script>
+    // ===== হোমপেজ কাউন্টার =====
+    (function() {
+        const countSpan = document.getElementById('waterCount');
+        let count = parseInt(localStorage.getItem('nealWater')) || 0;
+        countSpan.textContent = count;
+
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.back-link')) {
+                return;
+            }
+            count++;
+            countSpan.textContent = count;
+            localStorage.setItem('nealWater', count);
+            countSpan.style.transform = 'scale(1.3)';
+            setTimeout(() => countSpan.style.transform = 'scale(1)', 150);
+        });
+    })();
+
+    // ===== পেজ নেভিগেশন =====
+    const homePage = document.getElementById('homePage');
+    const gamePages = {
+        click: document.getElementById('clickGame'),
+        typing: document.getElementById('typingGame'),
+        memory: document.getElementById('memoryGame')
+    };
+
+    function showPage(pageId) {
+        homePage.classList.toggle('hidden', pageId !== 'home');
+        Object.keys(gamePages).forEach(key => {
+            gamePages[key].classList.toggle('active', key === pageId);
+        });
+    }
+
+    // হোম থেকে গেমে যাওয়া
+    document.querySelectorAll('[data-game]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const game = link.dataset.game;
+            showPage(game);
+            if (game === 'typing') {
+                document.getElementById('inputField').focus();
+            }
+            if (game === 'memory') {
+                initMemoryGame();
+            }
+        });
+    });
+
+    // গেম থেকে হোমে ফেরা
+    document.querySelectorAll('[data-back="home"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+        });
+    });
+
+    // ===== ক্লিক গেম =====
+    (function() {
+        let score = 0, clicks = 0;
+        const scoreSpan = document.getElementById('clickScore');
+        const clickSpan = document.getElementById('clickCount');
+        const btn = document.getElementById('clickBtn');
+        const resetBtn = document.getElementById('resetClickBtn');
+
+        btn.addEventListener('click', () => {
+            score++; clicks++;
+            scoreSpan.textContent = score;
+            clickSpan.textContent = clicks;
+            btn.style.transform = 'scale(0.92)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 80);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            score = 0; clicks = 0;
+            scoreSpan.textContent = score;
+            clickSpan.textContent = clicks;
+        });
+    })();
+
+    // ===== টাইপিং গেম =====
+    (function() {
+        const words = ['জাভাস্ক্রিপ্ট', 'প্রোগ্রামিং', 'ওয়েব', 'গেম', 'ফান', 'কোডিং', 'ব্রেইন', 'চ্যালেঞ্জ', 'টাইপ', 'স্পিড'];
+        let currentWord = '', score = 0, typed = 0;
+        const wordDisplay = document.getElementById('wordDisplay');
+        const inputField = document.getElementById('inputField');
+        const scoreSpan = document.getElementById('typingScore');
+        const typedSpan = document.getElementById('typedCount');
+        const resetBtn = document.getElementById('resetTypingBtn');
+
+        function newWord() {
+            currentWord = words[Math.floor(Math.random() * words.length)];
+            wordDisplay.textContent = currentWord;
+            inputField.value = '';
+            inputField.className = '';
+            inputField.focus();
+        }
+
+        inputField.addEventListener('input', () => {
+            const typedText = inputField.value.trim();
+            if (typedText === currentWord) {
+                score++; typed++;
+                scoreSpan.textContent = score;
+                typedSpan.textContent = typed;
+                inputField.className = 'correct';
+                setTimeout(newWord, 300);
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            score = 0; typed = 0;
+            scoreSpan.textContent = score;
+            typedSpan.textContent = typed;
+            newWord();
+        });
+
+        // প্রথম শব্দ
+        newWord();
+    })();
+
+    // ===== মেমরি গেম =====
+    let memState = { number: 0, score: 0, correct: 0, wrong: 0, isShowing: false, timeout: null };
+    const mem = {
+        numberBox: document.getElementById('numberBox'),
+        scoreSpan: document.getElementById('memoryScore'),
+        correctSpan: document.getElementById('correctCount'),
+        wrongSpan: document.getElementById('wrongCount'),
+        showBtn: document.getElementById('showBtn'),
+        checkBtn: document.getElementById('checkBtn'),
+        resetBtn: document.getElementById('resetMemBtn')
+    };
+
+    function initMemoryGame() {
+        // যদি আগে থেকে টাইমার থাকে, ক্লিয়ার করো
+        if (memState.timeout) {
+            clearTimeout(memState.timeout);
+            memState.timeout = null;
+        }
+        generateMemNumber();
+    }
+
+    function generateMemNumber() {
+        memState.number = Math.floor(Math.random() * 100);
+        mem.numberBox.textContent = memState.number;
+        mem.numberBox.classList.add('hidden');
+        memState.isShowing = false;
+        if (memState.timeout) {
+            clearTimeout(memState.timeout);
+            memState.timeout = null;
+        }
+    }
+
+    function showMemNumber() {
+        if (memState.isShowing) return;
+        mem.numberBox.classList.remove('hidden');
+        memState.isShowing = true;
+        memState.timeout = setTimeout(() => {
+            mem.numberBox.classList.add('hidden');
+            memState.isShowing = false;
+            memState.timeout = null;
+        }, 1500);
+    }
+
+    function checkMemNumber() {
+        if (memState.isShowing) {
+            alert('⏳ এখনো সংখ্যাটি দেখাচ্ছে! মনে রাখার চেষ্টা করো...');
+            return;
+        }
+        const guess = prompt('🔢 সংখ্যাটি কী ছিল? (০-৯৯)');
+        if (guess === null) return;
+        const num = parseInt(guess);
+        if (isNaN(num)) { alert('⚠️ দয়া করে একটি সংখ্যা দিন!'); return; }
+
+        if (num === memState.number) {
+            memState.score++; memState.correct++;
+            alert('✅ দারুণ! সঠিক উত্তর! +১ পয়েন্ট');
+        } else {
+            memState.wrong++;
+            alert(`❓ ভুল! সংখ্যাটি ছিল ${memState.number}`);
+        }
+
+        mem.scoreSpan.textContent = memState.score;
+        mem.correctSpan.textContent = memState.correct;
+        mem.wrongSpan.textContent = memState.wrong;
+        generateMemNumber();
+    }
+
+    function resetMemGame() {
+        if (memState.timeout) {
+            clearTimeout(memState.timeout);
+            memState.timeout = null;
+        }
+        memState.score = 0; memState.correct = 0; memState.wrong = 0;
+        mem.scoreSpan.textContent = 0;
+        mem.correctSpan.textContent = 0;
+        mem.wrongSpan.textContent = 0;
+        generateMemNumber();
+    }
+
+    mem.showBtn.addEventListener('click', showMemNumber);
+    mem.checkBtn.addEventListener('click', checkMemNumber);
+    mem.resetBtn.addEventListener('click', resetMemGame);
+
+    // শুরুতে মেমরি ইনিশিয়াল
+    generateMemNumber();
+</script>
+
+</body>
+</html>
